@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* Patugo design tokens: see DESIGN_SYSTEM.md */
+@theme {
+  --color-pond: #052e22;
+  --color-pond-2: #0a4331;
+  --color-patugo: #118a3e;
+  --color-patugo-600: #0d6f32;
+  --color-reed: #8ccb5e;
+  --color-silt: #eef4ec;
+  --color-ink: #0e1a14;
+  --color-amber: #e8a33d;
+  --color-mist: #d5e3d3;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-drift: drift 14s ease-in-out infinite alternate;
+  --animate-ripple: ripple 6s ease-out infinite;
+
+  @keyframes drift { to { transform: translate3d(4%, -3%, 0) scale(1.08); } }
+  @keyframes ripple {
+    0% { transform: scale(0.2); opacity: 0.6; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); background: var(--color-silt); color: var(--color-ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.05; }
+p { max-width: 68ch; }
+:focus-visible { outline: 3px solid var(--color-amber); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--color-reed); color: var(--color-pond); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
